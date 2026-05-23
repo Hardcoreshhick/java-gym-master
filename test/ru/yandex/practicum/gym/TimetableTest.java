@@ -1,12 +1,14 @@
 package ru.yandex.practicum.gym;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
 public class TimetableTest {
 
+    @DisplayName("Одна тренировка за день")
     @Test
     void testGetTrainingSessionsForDaySingleSession() {
         Timetable timetable = new Timetable();
@@ -26,6 +28,7 @@ public class TimetableTest {
         Assertions.assertTrue(tuesdaySessions.isEmpty());
     }
 
+    @DisplayName("Несколько тренировок в день и сортировка по времени")
     @Test
     void testGetTrainingSessionsForDayMultipleSessions() {
         Timetable timetable = new Timetable();
@@ -63,6 +66,7 @@ public class TimetableTest {
         Assertions.assertTrue(tuesdaySessions.isEmpty());
     }
 
+    @DisplayName("Поиск тренировки по дню и времени")
     @Test
     void testGetTrainingSessionsForDayAndTime() {
         Timetable timetable = new Timetable();
@@ -84,6 +88,7 @@ public class TimetableTest {
         Assertions.assertTrue(sessionsAt1400.isEmpty());
     }
 
+    @DisplayName("Пустое расписание - пустой результат")
     @Test
     void testGetCountByCoaches_EmptyTimetable() {
         Timetable timetable = new Timetable();
@@ -92,6 +97,7 @@ public class TimetableTest {
         Assertions.assertTrue(result.isEmpty(), "Для пустого расписания должен возвращаться пустой список");
     }
 
+    @DisplayName("Один тренер - правильное количество")
     @Test
     void testGetCountByCoaches_SingleCoach() {
         Timetable timetable = new Timetable();
@@ -111,6 +117,7 @@ public class TimetableTest {
         Assertions.assertEquals(2, result.get(0).getCount());
     }
 
+    @DisplayName("Несколько тренеров - сортировка по убыванию")
     @Test
     void testGetCountByCoaches_MultipleCoaches_SortedByCountDesc() {
         Timetable timetable = new Timetable();
@@ -145,6 +152,7 @@ public class TimetableTest {
         Assertions.assertEquals(3, result.get(2).getCount());
     }
 
+    @DisplayName("Тренер без тренировок не появляется")
     @Test
     void testGetCountByCoaches_CoachWithNoTrainings() {
         Timetable timetable = new Timetable();
