@@ -6,6 +6,7 @@ public class Timetable {
 
     private final Map<DayOfWeek, List<TrainingSession>> allByDay = new HashMap<>();
     private final Map<DayOfWeek, Map<TimeOfDay, List<TrainingSession>>> byTime = new HashMap<>();
+    private final Map<Coach, Integer> coachesCounter = new HashMap<>();
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
         if (trainingSession == null) {
@@ -15,8 +16,11 @@ public class Timetable {
         DayOfWeek day = trainingSession.getDayOfWeek();
         TimeOfDay time = trainingSession.getTimeOfDay();
 
-        if (day == null || time == null) {
-            return;
+        if (day == null || time == null) return;
+
+        Coach coach = trainingSession.getCoach();
+        if (coach != null) {
+            coachesCounter.put(coach, coachesCounter.getOrDefault(coach, 0) + 1);
         }
 
         Map<TimeOfDay, List<TrainingSession>> dailySchedule = byTime.computeIfAbsent(day,
@@ -27,7 +31,6 @@ public class Timetable {
 
         List<TrainingSession> all = allByDay.computeIfAbsent(day, k -> new ArrayList<>());
         all.add(trainingSession);
-
         all.sort(Comparator.comparing(TrainingSession::getTimeOfDay));
     }
 
@@ -44,18 +47,8 @@ public class Timetable {
     }
 
     public List<CounterOfTrainings> getCountByCoaches() {
-        Map<Coach, Integer> countMap = new HashMap<>();
-
-        for (List<TrainingSession> sessions : allByDay.values()) {
-            for (TrainingSession session : sessions) {
-                Coach coach = session.getCoach();
-                if (coach == null) continue;
-                countMap.put(coach, countMap.getOrDefault(coach, 0) + 1);
-            }
-        }
-
         List<CounterOfTrainings> result = new ArrayList<>();
-        for (Map.Entry<Coach, Integer> entry : countMap.entrySet()) {
+        for (Map.Entry<Coach, Integer> entry : coachesCounter.entrySet()) {
             result.add(new CounterOfTrainings(entry.getKey(), entry.getValue()));
         }
 
