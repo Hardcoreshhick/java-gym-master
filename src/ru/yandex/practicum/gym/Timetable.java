@@ -33,7 +33,6 @@ public class Timetable {
 
     public List<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
         return allByDay.getOrDefault(dayOfWeek, Collections.emptyList());
-
     }
 
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
@@ -42,5 +41,25 @@ public class Timetable {
             return Collections.emptyList();
         }
         return dailySchedule.getOrDefault(timeOfDay, Collections.emptyList());
+    }
+
+    public List<CounterOfTrainings> getCountByCoaches() {
+        Map<Coach, Integer> countMap = new HashMap<>();
+
+        for (List<TrainingSession> sessions : allByDay.values()) {
+            for (TrainingSession session : sessions) {
+                Coach coach = session.getCoach();
+                if (coach == null) continue;
+                countMap.put(coach, countMap.getOrDefault(coach, 0) + 1);
+            }
+        }
+
+        List<CounterOfTrainings> result = new ArrayList<>();
+        for (Map.Entry<Coach, Integer> entry : countMap.entrySet()) {
+            result.add(new CounterOfTrainings(entry.getKey(), entry.getValue()));
+        }
+
+        result.sort(Comparator.comparing(CounterOfTrainings::getCount).reversed());
+        return result;
     }
 }
